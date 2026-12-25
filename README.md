@@ -1,34 +1,49 @@
-## Kotlin Fibonacci Series 🎳 🤯 👁️
+# Kotlin Fibonacci Series
 
-![Kotlin Fibonacci Series](https://kotlinlang.org/assets/images/open-graph/general.png)
+[![CI](https://github.com/halilozel1903/KotlinFibonacciSeries/actions/workflows/ci.yml/badge.svg)](https://github.com/halilozel1903/KotlinFibonacciSeries/actions/workflows/ci.yml)
 
-The `Fibonacci` series is a sequence of numbers where each number is the sum of the two preceding numbers. The first two numbers of the series are 0 and 1, and the subsequent numbers are calculated by adding the previous two numbers.
+A small Kotlin program that prints the Fibonacci series up to a given number of terms.
 
-Here's a `Kotlin` program to display the Fibonacci series up to a specified number of terms:
+In the `Fibonacci` series each number is the sum of the two numbers before it. The first two numbers are 0 and 1.
+
+## Requirements
+
+JDK 21. The Gradle wrapper downloads Gradle 9.9.4 and Kotlin 2.5.0.
+
+## Run
+
+```bash
+./gradlew run
+```
+
+```text
+Fibonacci Series up to 10 terms: 0 - 1 - 1 - 2 - 3 - 5 - 8 - 13 - 21 - 34
+```
+
+Change `terms` in [Main.kt](src/main/kotlin/Main.kt) to print more or fewer numbers.
+
+## How it works
 
 ```kotlin
-fun main() {
-    val range = 10 // specify the number of terms
-    var firstNumber = 0
-    var secondNumber = 1
+fun fibonacciSeries(terms: Int): List<Long> {
+    require(terms in 0..93) { "terms must be between 0 and 93" }
 
-    print("Fibonacci Series up to $range terms: ")
+    var firstNumber = 0L
+    var secondNumber = 1L
 
-    for (index in 1..range) {
-        print("$firstNumber - ")
-
-        val total = firstNumber + secondNumber
+    return List(terms) {
+        val current = firstNumber
         firstNumber = secondNumber
-        secondNumber = total
+        secondNumber += current
+        current
     }
 }
 ```
-In this program, we first declare the number of terms we want to display (in this case, range is set to 10). We then initialize two variables `firstNumber` and `secondNumber` with the first two numbers of the series.
 
-We use a for loop to iterate through the series up to the specified number of terms. Inside the loop, we print the value of firstNumber and then calculate the next number in the series by adding firstNumber and secondNumber. We then update the values of `firstNumber` and `secondNumber` so that secondNumber becomes the current number in the series and firstNumber becomes the previous number.
+The two variables always hold the next two numbers of the series. Each step returns the first one, then moves both forward. The function uses `Long`, which can hold the first 93 terms.
 
-The output of this program will be:
+## Test
 
-```kotlin
-Fibonacci Series up to 10 terms: 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 
+```bash
+./gradlew test
 ```

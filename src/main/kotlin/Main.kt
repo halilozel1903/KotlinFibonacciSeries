@@ -1,17 +1,21 @@
 fun main() {
-    val range = 10 // specify the number of terms
-    var firstNumber = 0
-    var secondNumber = 1
+    val terms = 10 // specify the number of terms
 
-    val fibonacciSeries = mutableListOf<Int>()
-    fibonacciSeries.add(firstNumber)
+    println("Fibonacci Series up to $terms terms: ${fibonacciSeries(terms).joinToString(" - ")}")
+}
 
-    for (index in 1 until range) {
-        val total = firstNumber + secondNumber
-        fibonacciSeries.add(total)
+/** Returns the first [terms] numbers of the Fibonacci series: 0, 1, 1, 2, 3, 5, ... */
+fun fibonacciSeries(terms: Int): List<Long> {
+    // The 94th term is larger than Long.MAX_VALUE.
+    require(terms in 0..93) { "terms must be between 0 and 93" }
+
+    var firstNumber = 0L
+    var secondNumber = 1L
+
+    return List(terms) {
+        val current = firstNumber
         firstNumber = secondNumber
-        secondNumber = total
+        secondNumber += current
+        current
     }
-
-    print("Fibonacci Series up to $range terms: ${fibonacciSeries.joinToString(" - ")}")
 }
