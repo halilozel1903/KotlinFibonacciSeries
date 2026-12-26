@@ -16,9 +16,7 @@ JDK 21. The Gradle wrapper downloads Gradle 9.9.4 and Kotlin 2.5.0.
 ./gradlew run
 ```
 
-```text
-Fibonacci Series up to 10 terms: 0 - 1 - 1 - 2 - 3 - 5 - 8 - 13 - 21 - 34
-```
+<img src="docs/screenshots/output.png" width="656" alt="Terminal with the output of ./gradlew -q run">
 
 Change `terms` in [Main.kt](src/main/kotlin/Main.kt) to print more or fewer numbers.
 
